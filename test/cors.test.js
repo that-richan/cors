@@ -1,4 +1,5 @@
 const assert = require('assert');
+const http = require('http');
 const Koa = require('koa');
 const request = require('supertest');
 const cors = require('..');
@@ -34,7 +35,7 @@ describe('cors.test.js', function() {
         .set('Origin', 'http://koajs.com')
         .set('Access-Control-Request-Method', 'PUT')
         .expect('Access-Control-Allow-Origin', '*')
-        .expect('Access-Control-Allow-Methods', 'GET,HEAD,PUT,POST,DELETE,PATCH')
+        .expect('Access-Control-Allow-Methods', http.METHODS.join(','))
         .expect(204, done);
     });
 

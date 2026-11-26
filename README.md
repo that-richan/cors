@@ -27,7 +27,7 @@ Enable cors with default options:
 - origin: `*` (v4 and before: the request's Origin header). This means that **by default the requests from all origin webpages will be allowed**.
   If you're running a generic API server, this is what you want, but otherwise you should look into changing the default to something more
   suitable to your application.
-- allowMethods: GET,HEAD,PUT,POST,DELETE,PATCH
+- allowMethods: Node.js `http.METHODS`
 
 ```js
 const Koa = require('koa');
@@ -46,7 +46,7 @@ app.use(cors());
  * @param {Object} [options]
  *  - {String|Function(ctx)} origin `Access-Control-Allow-Origin`, default is '*'
  *    If `credentials` set and return `true, the `origin` default value will set to the request `Origin` header
- *  - {String|Array} allowMethods `Access-Control-Allow-Methods`, default is 'GET,HEAD,PUT,POST,DELETE,PATCH'
+ *  - {String|Array} allowMethods `Access-Control-Allow-Methods`, default is Node.js `http.METHODS`
  *  - {String|Array} exposeHeaders `Access-Control-Expose-Headers`
  *  - {String|Array} allowHeaders `Access-Control-Allow-Headers`
  *  - {String|Number} maxAge `Access-Control-Max-Age` in seconds

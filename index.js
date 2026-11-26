@@ -1,3 +1,4 @@
+const http = require('http');
 const vary = require('vary');
 
 /**
@@ -6,7 +7,7 @@ const vary = require('vary');
  * @param {Object} [options]
  *  - {String|Function(ctx)} origin `Access-Control-Allow-Origin`, default is '*'
  *    If `credentials` set and return `true, the `origin` default value will set to the request `Origin` header
- *  - {String|Array} allowMethods `Access-Control-Allow-Methods`, default is 'GET,HEAD,PUT,POST,DELETE,PATCH'
+ *  - {String|Array} allowMethods `Access-Control-Allow-Methods`, default is Node.js `http.METHODS`
  *  - {String|Array} exposeHeaders `Access-Control-Expose-Headers`
  *  - {String|Array} allowHeaders `Access-Control-Allow-Headers`
  *  - {String|Number} maxAge `Access-Control-Max-Age` in seconds
@@ -21,7 +22,7 @@ const vary = require('vary');
  */
 module.exports = function(options) {
   const defaults = {
-    allowMethods: 'GET,HEAD,PUT,POST,DELETE,PATCH',
+    allowMethods: http.METHODS,
     secureContext: false,
   };
 
